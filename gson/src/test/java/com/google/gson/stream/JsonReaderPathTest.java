@@ -198,7 +198,9 @@ public class JsonReaderPathTest {
   }
 
   @Test public void multipleTopLevelValuesInOneDocument() throws IOException {
-    assumeTrue(factory == Factory.STRING_READER);
+    assumeTrue("multiple top-level values in one document apply only to the streaming STRING_READER;"
+        + " OBJECT_READER (JsonTreeReader) wraps a single parsed JsonElement",
+        factory == Factory.STRING_READER);
 
     JsonReader reader = factory.create("[][]");
     reader.setLenient(true);
